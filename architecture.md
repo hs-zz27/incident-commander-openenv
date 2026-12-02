@@ -2,6 +2,9 @@
 
 > Complete technical and conceptual breakdown of the project.  
 > No ML/RL background required — everything is explained from first principles.
+>
+> **Repository:** <https://github.com/hs-zz27/incident-commander-openenv>  
+> **Live demo:** <https://huggingface.co/spaces/hs-zz27/incident-commander-env>
 
 ---
 
