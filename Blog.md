@@ -232,10 +232,10 @@ We were not trying to build another static benchmark. We were trying to build a 
 ## Try it yourself
 
 We are publishing:
-- the environment on Hugging Face Spaces: `[HF Space link]`
-- the reproducible notebook: `[Colab / notebook link]`
-- the codebase: `[GitHub repo link]`
-- the original training logs and evaluation artifacts: `[artifact link]`
+- the environment on Hugging Face Spaces: <https://huggingface.co/spaces/hs-zz27/incident-commander-env>
+- the reproducible notebook: <https://github.com/hs-zz27/incident-commander-openenv/blob/main/incident_commander_training.ipynb>
+- the codebase: <https://github.com/hs-zz27/incident-commander-openenv>
+- the original training logs and evaluation artifacts: <https://github.com/hs-zz27/incident-commander-openenv/tree/main/results>
 
 The environment is hosted on Hugging Face Spaces with a containerized deployment so the benchmark can be run consistently outside our local setup.
 
