@@ -610,3 +610,4 @@ def get_task(name: str, seed: Optional[int] = None) -> TaskDefinition:
 def list_tasks() -> List[str]:
     """Return list of available task names."""
     return list(TASK_REGISTRY.keys())
+

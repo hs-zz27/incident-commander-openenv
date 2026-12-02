@@ -42,7 +42,7 @@ export default function Sidebar({
           {state?.episode_id ? `Session: ${state.episode_id.split('-')[0]}` : 'Waiting for connection...'}
         </p>
       </div>
-      
+
       <div className="flex flex-col gap-0.5 w-full flex-grow px-3 overflow-y-auto overflow-x-hidden">
 
 

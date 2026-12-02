@@ -60,3 +60,4 @@ export default function MetricsGauges({ services }: MetricsGaugesProps) {
     </>
   );
 }
+

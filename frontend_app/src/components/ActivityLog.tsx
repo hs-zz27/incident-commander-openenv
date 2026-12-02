@@ -296,3 +296,4 @@ export default function ActivityLog({ timeline, isSimRunning, forceSpinner }: Ac
     </div>
   );
 }
+

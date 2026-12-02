@@ -506,3 +506,4 @@ class TestStdoutFormat:
         """Booleans must be lowercase."""
         assert str(True).lower() == "true"
         assert str(False).lower() == "false"
+

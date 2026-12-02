@@ -98,7 +98,7 @@ export default function IncidentSummaryCard({ state, isSimRunning }: IncidentSum
 
   const summary = buildSummary(state);
   const resolved = state.is_resolved;
-  
+
   const timeline = state.incident_timeline ?? [];
   const lastEvent = timeline[timeline.length - 1];
   const isDone = resolved || (lastEvent && (lastEvent.event_type === 'episode_ended' || lastEvent.event_type === 'incident_resolved'));

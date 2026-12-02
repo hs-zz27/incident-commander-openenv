@@ -167,3 +167,4 @@ class SyncIncidentCommanderEnv:
 
     def tasks(self) -> List[str]:
         return self._run(self._async.tasks())
+

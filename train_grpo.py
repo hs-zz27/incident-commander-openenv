@@ -137,15 +137,15 @@ def rollout_episode(
 ) -> float:
     """
     Run a COMPLETE episode rollout and return the FINAL episode score.
-    
+
     Each call creates a fresh environment — no shared state (Audit Fix #3).
     Returns grade()["score"] (0.0-1.0), not per-step reward (Audit Fix #4).
-    
+
     Args:
         task_name: Which task to run.
         actions_text: List of JSON action strings from the model.
         seed: Optional seed for reproducibility.
-    
+
     Returns:
         Episode score in [0.0, 1.0].
     """
@@ -185,18 +185,18 @@ def compute_single_action_reward(
 ) -> float:
     """
     Compute reward for a single action by running a full rollout.
-    
+
     Replays the action history up to this point, then executes the new action,
     then uses a HEURISTIC FOLLOW-UP to complete the episode (not do_nothing).
     Returns the final episode grade (0.0-1.0) PLUS shaping bonuses:
       - Repeat penalty: -0.05 if action repeats the last action in history
       - Diversity bonus: +0.03 if action is novel (not in history)
       - Parse failure: -0.1 if action can't be parsed as valid JSON
-    
+
     The heuristic tail gives much better reward signal than do_nothing:
       - A good action (correct inspect/restart) + heuristic tail → high score
       - A bad action (wrong service, escalate) + heuristic tail → low score
-    
+
     This ensures GRPO gets episode-level rewards that are comparable
     across different completions from the same prompt.
     """
@@ -386,7 +386,7 @@ def _heuristic_complete_episode(
 ) -> None:
     """
     Complete an episode using smart heuristic actions.
-    
+
     Follows the same logic as HeuristicAgent in run_baselines.py:
     inspect → rollback version mismatches → clear cache → restart in dep order.
     """
@@ -466,7 +466,7 @@ def _heuristic_complete_episode(
 class IncidentCommanderRewardFunction:
     """
     Reward function wrapper for TRL GRPO training.
-    
+
     CRITICAL: Each reward computation runs a FRESH, INDEPENDENT rollout.
     No shared environment state between completions (Audit Fix #3).
     Returns EPISODE-LEVEL score, not per-step reward (Audit Fix #4).
@@ -506,7 +506,7 @@ class IncidentCommanderRewardFunction:
     ) -> List[float]:
         """
         Score multiple GRPO completions for the same prompt.
-        
+
         Each completion is scored via an independent full rollout.
         Returns list of episode-level scores (0.0-1.0).
         """
@@ -606,7 +606,7 @@ def build_training_dataset(
       - Step 1: Initial triage (what action to take first?)
       - Step 3: Mid-investigation (after 2 heuristic actions)
       - Step 5: Late-stage cleanup (after 4 heuristic actions)
-    
+
     This teaches the policy decisions across the full episode lifecycle,
     not just the opening move.
     """
@@ -982,13 +982,13 @@ def main():
 
     if args.dry_run:
         print("\n⚠️  DRY RUN MODE — no GPU training, testing environment wrapper only\n")
-        
+
         reward_fn = IncidentCommanderRewardFunction()
 
         training_log = []
         for step in range(1, min(args.steps, 10) + 1):
             task = reward_fn.next_task()
-            
+
             # Simulate K=4 model completions for GRPO
             mock_completions = [
                 '{"action_type": "inspect_logs", "service_name": "database"}',
@@ -996,7 +996,7 @@ def main():
                 '{"action_type": "do_nothing"}',
                 '{"action_type": "inspect_metrics", "service_name": "auth"}',
             ]
-            
+
             # Score all completions independently (Audit Fix #3)
             scores = reward_fn.score_completions(
                 task_name=task,
@@ -1006,7 +1006,7 @@ def main():
 
             mean_score = sum(scores) / len(scores)
             best_score = max(scores)
-            
+
             training_log.append({
                 "step": step,
                 "task": task,

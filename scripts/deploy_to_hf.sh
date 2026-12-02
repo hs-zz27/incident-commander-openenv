@@ -147,3 +147,4 @@ fi
 
 echo
 echo "Done. URL: ${DISPLAY_URL}"
+

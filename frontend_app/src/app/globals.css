@@ -135,8 +135,8 @@ body {
 .glow-tertiary {
     box-shadow: 0 0 20px -5px rgba(255, 183, 134, 0.2);
 }
-.glow-amber { 
-    box-shadow: 0 0 20px -5px rgba(250, 204, 21, 0.2); 
+.glow-amber {
+    box-shadow: 0 0 20px -5px rgba(250, 204, 21, 0.2);
 }
 
 /* ── Activity Log real-time entry animation ─────────────────────────────────── */
@@ -181,13 +181,13 @@ body {
 @media (min-width: 1440px) {
     body:has(.collapsed-sidebar) .responsive-dashboard-grid .grid-col-span-core,
     .collapsed-sidebar ~ * .grid-col-span-core { grid-column: span 3; }
-    
+
     body:has(.collapsed-sidebar) .responsive-dashboard-grid .grid-col-span-activity,
     .collapsed-sidebar ~ * .grid-col-span-activity { grid-column: span 6; }
-    
+
     body:has(.collapsed-sidebar) .responsive-dashboard-grid .grid-col-span-metrics,
     .collapsed-sidebar ~ * .grid-col-span-metrics { grid-column: span 3; }
-    
+
     body:has(.collapsed-sidebar) .responsive-dashboard-grid .grid-col-span-perf,
     .collapsed-sidebar ~ * .grid-col-span-perf { grid-column: span 12; }
 }

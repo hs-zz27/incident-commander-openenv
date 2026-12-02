@@ -34,3 +34,4 @@ echo "==> docker compose down"
 docker compose down
 
 echo "All checks passed."
+

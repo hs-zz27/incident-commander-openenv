@@ -267,3 +267,4 @@ class TestW12OpenEnvYaml:
         assert "inference_script" in data
         assert "tasks" in data
         assert len(data["tasks"]) >= 3
+

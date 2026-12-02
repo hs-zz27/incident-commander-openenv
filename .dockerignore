@@ -21,3 +21,4 @@ sft_training_logs*.txt
 trained_model*
 *.safetensors
 *.bin
+

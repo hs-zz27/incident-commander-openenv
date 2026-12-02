@@ -245,7 +245,7 @@ Training prompts are built dynamically from environment observations — **no st
 def build_obs_prompt(obs_dict, step, action_history) -> str:
     """
     Converts an environment observation into a training prompt.
-    
+
     Example output:
     ─────────────────────────────────────────
     You are an SRE Incident Commander. Diagnose and fix the following incident.
@@ -400,7 +400,7 @@ Step 1/300:
 
 Step 50/300:  (--log-every 50)
   mean_reward=0.0450  ← model improving
-  
+
 Step 300/300:
   Model saved to trained_model/
   Training log saved to results/training_log.json

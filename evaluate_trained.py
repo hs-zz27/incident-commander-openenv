@@ -55,7 +55,7 @@ DEP_ORDER = ["database", "cache", "notification", "auth", "payments", "checkout"
 
 def parse_action(text: str) -> Optional[IncidentAction]:
     """Extract a valid IncidentAction from model output text.
-    
+
     Handles common model failure modes:
     - Preamble text before JSON ("As an SRE, I would..." + JSON)
     - Near-miss action types (inspect_services → inspect_logs)
@@ -228,7 +228,7 @@ def heuristic_action(obs_dict: Dict, action_history: List[str]) -> IncidentActio
 
 def load_model(base_name: str, adapter_path: str, device: str):
     """Load base model + optional LoRA adapter. Returns (model, tokenizer).
-    
+
     If adapter_path is 'none', loads just the base model (useful for
     evaluating SFT-merged models without a GRPO adapter).
     """
@@ -294,7 +294,7 @@ def generate_action(
     action_history: List[str], deterministic: bool = True,
 ) -> str:
     """Generate action using EXACT training prompt format (build_obs_prompt).
-    
+
     Args:
         deterministic: If True, use greedy decoding for reproducible benchmarks.
                        If False, use sampling (temperature=0.3) for stress testing.
@@ -380,7 +380,7 @@ def run_trained_episode(
     env: Optional[IncidentCommanderEnvironment] = None,
 ) -> Dict[str, Any]:
     """Run one episode with the trained LoRA model.
-    
+
     Includes repetition-detection: if the model outputs the same action
     3+ times consecutively, the heuristic agent takes over for that step.
     This prevents mode-collapsed models from looping forever.
@@ -463,7 +463,7 @@ def run_trained_episode(
 
 def run_multi_episode(runner_fn, task_name: str, episodes: int, **kwargs) -> Dict[str, Any]:
     """Run N episodes and return averaged results + per-episode scores.
-    
+
     Reuses a single environment across episodes so that runbook memory
     persists: episode 1 writes a runbook, episodes 2+ can leverage it
     for the memory utilization score bonus.

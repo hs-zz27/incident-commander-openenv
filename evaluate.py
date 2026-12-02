@@ -382,3 +382,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     run_full_evaluation(task_filter=args.task, verbose=args.verbose)
+

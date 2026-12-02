@@ -42,7 +42,7 @@ export default function Header({
   return (
     <header className="bg-surface/80 backdrop-blur-md text-on-surface-variant font-manrope text-[13px] font-medium tracking-tight top-0 z-50 border-b border-outline-variant/10 flex justify-between items-center w-full px-6 h-14 sticky">
       <div className="flex items-center gap-4">
-        <button 
+        <button
           onClick={onToggleSidebar}
           className="text-on-surface-variant/60 hover:text-on-surface p-1.5 rounded transition-colors flex items-center justify-center"
           id="sidebar-toggle"
@@ -59,7 +59,7 @@ export default function Header({
           <div title={isConnected ? "Connected to Backend" : "Disconnected"} className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.5)]' : 'bg-red-500'}`}></div>
         </div>
       </div>
-      
+
       <div className="flex items-center gap-3">
         {/* Scenario Dropdown */}
         <select
@@ -104,7 +104,7 @@ export default function Header({
         </div>
 
         {/* Single Start/Stop Sim Button */}
-        <button 
+        <button
           id="header-sim-btn"
           onClick={isSimRunning ? onStopSim : onStartSim}
           disabled={isStarting}

@@ -252,7 +252,7 @@ def generate_metrics(
     _rng = random.Random(hash((service_name, task_name, svc.status.value)))
     j_factor = _rng.uniform(0.95, 1.05)
     j_add = _rng.uniform(-1.0, 1.0)
-    
+
     # Degraded/down services experience chaotic jitter
     if svc.status != ServiceStatusEnum.HEALTHY:
         j_factor = _rng.uniform(0.8, 1.4)

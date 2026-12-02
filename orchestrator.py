@@ -351,4 +351,3 @@ def orchestrated_action(
         return OrchestratorDecision(action=ha, used_model=False, reason=reason)
 
     return OrchestratorDecision(action=model_action, used_model=True, reason="trusted_model")
-

@@ -398,3 +398,4 @@ class TestMultipleResets:
         obs = env.reset(task_name="single_service_failure")
         assert obs.step_count == 0
         assert obs.services["cache"].status == ServiceStatusEnum.DOWN
+

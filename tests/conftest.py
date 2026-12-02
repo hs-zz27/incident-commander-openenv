@@ -39,3 +39,4 @@ def hard_env():
     e.reset(task_name="hidden_root_cause", episode_id="test-hard")
     yield e
     e.close()
+

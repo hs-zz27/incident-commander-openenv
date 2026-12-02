@@ -129,3 +129,4 @@ class RunbookMemory:
     def size(self) -> int:
         """Number of stored runbook entries."""
         return len(self.entries)
+

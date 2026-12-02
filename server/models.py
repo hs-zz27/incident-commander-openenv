@@ -223,4 +223,3 @@ class IncidentState(BaseModel):
         default_factory=list,
         description="Chronological event log for post-incident review",
     )
-

@@ -22,7 +22,7 @@ export default function ReportModal({ isOpen, onClose, reportContent }: ReportMo
             <span className="material-symbols-outlined">close</span>
           </button>
         </div>
-        
+
         <div className="p-6 overflow-y-auto flex-1 prose prose-invert prose-sm max-w-none">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
@@ -35,7 +35,7 @@ export default function ReportModal({ isOpen, onClose, reportContent }: ReportMo
             {reportContent}
           </ReactMarkdown>
         </div>
-        
+
         <div className="p-4 border-t border-outline-variant/10 bg-surface flex justify-end">
           <button
             onClick={onClose}
