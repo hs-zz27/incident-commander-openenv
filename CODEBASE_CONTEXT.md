@@ -1,6 +1,6 @@
 # Incident Commander — Codebase Context & Handoff
 
-> **Last updated:** 2026-04-26  
+> **Last updated:** 2026-12-02  
 > **Purpose:** Full context for a new agent/engineer to continue work on this project.
 
 ---
